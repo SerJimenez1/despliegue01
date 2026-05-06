@@ -1,14 +1,14 @@
-const http = require('http');
+require('dotenv').config()
+const http = require('http')
 
-const hostname = '0.0.0.0';
-const port = 3000;
+function requestController(){
+    console.log('Bienvenidos al curso')
+}
 
-const server = http.createServer((req, res) => {
-  res.statusCode = 200;
-  res.setHeader('Content-Type', 'text/plain');
-  res.end('Hola Mundo\n');
-});
+const server = http.createServer(requestController)
 
-server.listen(port, hostname, () => {
-  console.log(`Servidor corriendo en http://${hostname}:${port}/`);
-});
+const PORT = process.env.PORT
+
+server.listen(PORT, function(){
+    console.log("Aplicacion corriendo en: " + PORT)
+})
